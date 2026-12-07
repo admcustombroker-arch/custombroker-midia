@@ -459,7 +459,7 @@ html,body{margin:0}
 .loader{position:fixed;inset:0;z-index:100;background:var(--c-navy);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:24px max(24px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-family:var(--c-f)}
 .loader .count{font-weight:800;font-stretch:125%;font-size:clamp(72px,16vw,220px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .loader .who{color:var(--c-steel);font-size:15px;max-width:22ch;text-align:right}
-.loader.done{display:none}
+.loader,.loader.done{display:none!important}
 .pnav{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(23,24,31,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);width:min(1080px,calc(100% - 32px));justify-content:space-between;transition:width .5s cubic-bezier(.2,.8,.2,1);font-family:var(--c-f);color:#fff}
 .pnav.small{width:min(460px,calc(100% - 32px))}
 .pnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-stretch:112%;white-space:nowrap;font-size:16px}
@@ -910,7 +910,7 @@ body{margin:0!important}
     gsap.from(big.chars,{yPercent:100,opacity:0,stagger:.012,ease:'expo.out',scrollTrigger:{trigger:'.foot-spacer',start:'top 85%',end:'bottom bottom',scrub:1}});}
 
   // carregamento só na primeira visita
-  let first=!!loader;try{if(sessionStorage.getItem('cbSeen'))first=false;sessionStorage.setItem('cbSeen','1');}catch(e){}
+  let first=false;try{if(sessionStorage.getItem('cbSeen'))first=false;sessionStorage.setItem('cbSeen','1');}catch(e){}
   if(first&&loader){const c={v:0},cnt=loader.querySelector('.count');
     gsap.timeline().to(c,{v:100,duration:1.2,ease:'power2.inOut',onUpdate:()=>cnt.textContent=Math.round(c.v)+'%'})
       .to(loader,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'}).add(runIntro,'-=.35');}
